@@ -231,6 +231,17 @@ SUGGESTIONS = [
 ]
 
 
+def _sync_streamlit_secrets() -> None:
+    """Đọc API key từ Streamlit Cloud Secrets khi deploy online (nếu chưa có trong .env)."""
+    for key in ("GEMINI_API_KEY", "OPENAI_API_KEY", "GEMINI_MODEL"):
+        try:
+            val = st.secrets.get(key)
+        except Exception:  # noqa: BLE001 — local không có secrets.toml
+            val = None
+        if val and not getattr(config, key, ""):
+            setattr(config, key, str(val).strip())
+
+
 def _get_stats() -> tuple[int, int]:
     with database.get_connection() as conn:
         articles_cnt = int(conn.execute("SELECT COUNT(*) FROM articles").fetchone()[0])
@@ -256,10 +267,18 @@ def _handle_query(query: str, category: str | None) -> None:
     )
 
 
+_sync_streamlit_secrets()
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
 total_articles, total_sources = _get_stats()
+if total_articles == 0 and not st.session_state.get("bootstrapped"):
+    with st.spinner("Đang thu thập dữ liệu Data & AI lần đầu (~20 giây)..."):
+        pipeline.run_pipeline()
+    st.session_state.bootstrapped = True
+    st.rerun()
+
 llm_ready = bool(config.GEMINI_API_KEY or config.OPENAI_API_KEY)
 
 # --- Sidebar tối giản ---
