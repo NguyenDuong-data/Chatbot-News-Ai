@@ -6,9 +6,10 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
-# Secrets & local IDE config
+# Secrets & local IDE / agent config
 .env
 .vscode/
+AGENTS.md
 
 # Runtime data, databases & logs
 data/

@@ -14,7 +14,7 @@ Một trợ lý **Chatbot hỏi đáp & cập nhật tin tức Data/AI tự đ�
 
 ### Cách dễ nhất (Khuyên dùng cho Windows — KHÔNG CẦN cài sẵn Python hay `uv`)
 1. Bấm nút màu xanh **`<> Code`** ở góc trên trang này → chọn **Download ZIP** → giải nén ra thư mục trên máy.
-2. Mở thư mục vừa giải nén và **nhấp đúp chuột vào file `start.bat`** *(trên Mac/Linux chạy `./start.sh`)*.
+2. Mở thư mục vừa giải nén và **nhấp đúp chuột vào file `start.bat`**.
 
 **Mọi thứ sẽ tự động diễn ra:**
 1. Nếu máy chưa có `uv` (hoặc Python), `start.bat` sẽ **tự động tải và cài đặt**.
@@ -39,7 +39,7 @@ cd Chatbot-News-Ai
 Không cần API key bạn vẫn dùng được ngay (chế độ tìm kiếm cục bộ). Nếu muốn **Google Gemini AI** đọc tin tiếng Anh rồi dịch & trả lời tự nhiên bằng tiếng Việt:
 
 1. Vào https://aistudio.google.com/apikey → đăng nhập Gmail → bấm **Create API key** → bấm **Copy**.
-2. Tạo file tên `.env` ở thư mục gốc dự án (hoặc chạy `copy .env.example .env`).
+2. Tạo file tên `.env` ở thư mục gốc dự án.
 3. Mở file `.env` và dán chìa khóa của bạn vào dòng đầu tiên (không có dấu cách, không ngoặc kép):
    ```text
    GEMINI_API_KEY=dan_api_key_cua_ban_vao_day
@@ -74,10 +74,8 @@ Mở file **`src/config.py`**:
 ```text
 Chatbot-News-Ai/
 ├── start.bat                       # Nhấp đúp để tự cài uv & chạy ngay (Windows)
-├── start.sh                        # Chạy tự động trên Mac / Linux
 ├── run.py                          # File khởi chạy chính bằng Python
 ├── pyproject.toml & uv.lock        # Danh sách thư viện của dự án
-├── .env.example                    # File mẫu để điền API key AI
 ├── src/
 │   ├── config.py                   # Danh sách nguồn tin & cấu hình
 │   ├── step1_collection/           # Bước 1: Lấy tin từ API, RSS và cào Web
