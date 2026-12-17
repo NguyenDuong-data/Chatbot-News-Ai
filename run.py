@@ -11,6 +11,7 @@ Các lệnh khác:
 """
 
 import argparse
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +20,15 @@ from src.step2_etl_db import database
 from src.step3_automation import pipeline, scheduler
 
 APP_PATH = Path(__file__).resolve().parent / "src" / "step4_rag_ui" / "app.py"
+
+
+def _find_available_port(preferred_port: int, max_tries: int = 20) -> int:
+    """Tìm cổng trống gần nhất bắt đầu từ preferred_port để tránh lỗi trùng cổng."""
+    for port in range(preferred_port, preferred_port + max_tries):
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            if sock.connect_ex(("127.0.0.1", port)) != 0:
+                return port
+    return preferred_port
 
 
 def _ensure_initial_data() -> None:
@@ -65,6 +75,9 @@ def main() -> None:
 
     if args.command == "chat":
         _ensure_initial_data()
+        port = _find_available_port(args.port)
+        if port != args.port:
+            print(f"Cổng {args.port} đang bận, tự động chuyển sang cổng {port}...")
         cmd = [
             sys.executable,
             "-m",
@@ -72,7 +85,7 @@ def main() -> None:
             "run",
             str(APP_PATH),
             "--server.port",
-            str(args.port),
+            str(port),
         ]
         raise SystemExit(subprocess.call(cmd))
 

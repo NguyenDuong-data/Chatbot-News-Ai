@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title Data & AI Knowledge Hub
+title Data ^& AI Knowledge Hub
 
 cd /d "%~dp0"
 
