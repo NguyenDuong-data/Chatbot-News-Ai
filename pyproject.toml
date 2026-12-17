@@ -1,0 +1,36 @@
+[project]
+name = "data-ai-knowledge-hub"
+version = "0.1.0"
+description = "Hệ thống tự động thu thập, xử lý, lưu trữ SQL và hỏi đáp RAG về công nghệ Data & AI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "feedparser>=6.0.11",
+    "beautifulsoup4>=4.12.3",
+    "schedule>=1.2.2",
+    "chromadb>=0.5.0",
+    "tokenizers<1.0.0",
+    "streamlit>=1.35.0",
+    "python-dotenv>=1.0.1",
+    "trafilatura>=2.4.0",
+]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+exclude = [".venv", "**/__pycache__"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+cache_dir = ".venv/.pytest_cache"
+
+[tool.ruff]
+cache-dir = ".venv/.ruff_cache"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

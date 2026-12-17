@@ -1,0 +1,22 @@
+# Python & tool caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local IDE config
+.env
+.vscode/
+
+# Runtime data, databases & logs
+data/
+logs/
+*.db
+*.sqlite
+
+# Personal / Office documents & temporary export
+*.docx
+~$*.docx
+github-upload/
